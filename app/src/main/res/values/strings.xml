@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">PokemonWatchList</string>
+    <string name="national">National #</string>
+    <string name="weight">Weight</string>
+    <string name="height">Height</string>
+    <string name="xp">XP</string>
+    <string name="Move">Move</string>
+    <string name="Ability">Ability</string>
+    <string name="back">Back</string>
+    <string name="enterPrompt">Enter pokemon name or national number</string>
+</resources>
