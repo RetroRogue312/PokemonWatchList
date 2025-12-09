@@ -6,6 +6,7 @@
     <string name="xp">XP</string>
     <string name="Move">Move</string>
     <string name="Ability">Ability</string>
+    <string name="search">Search</string>
     <string name="back">Back</string>
     <string name="enterPrompt">Enter pokemon name or national number</string>
 </resources>

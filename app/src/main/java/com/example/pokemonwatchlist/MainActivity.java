@@ -3,6 +3,7 @@ package com.example.pokemonwatchlist;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -25,6 +26,7 @@ import com.androidnetworking.interfaces.JSONObjectRequestListener;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -73,6 +75,15 @@ public class MainActivity extends AppCompatActivity {
             enterSearch.setText("");
         }
     };
+    AdapterView.OnItemClickListener watchListListener = new AdapterView.OnItemClickListener() {
+        @Override
+        public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+            String pokemon = WL.get(position);
+            Intent intent = new Intent(MainActivity.this, profileActivity.class);
+            intent.putExtra("pokemon", pokemon);
+            startActivity(intent);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         searchButton.setOnClickListener(searchListener);
-        watchlist.setOnItemClickListener();
+        watchlist.setOnItemClickListener(watchListListener);
     }
 
 
@@ -117,6 +128,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 } catch (JSONException e)
                 {
+                    throw new RuntimeException(e);
                 }
             }
             @Override
